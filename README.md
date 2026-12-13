@@ -2,6 +2,12 @@
 
 FieldFleet Analysis turns a ROS 2 bag from a simulated land survey into a trajectory plot, CSV metrics, and a Markdown report. The bundled synthetic example records **5 of 6 tasks complete**, **one vehicle failure**, **one reassignment**, and a **6 m minimum sampled separation** over 24 simulated seconds.
 
+Watch the same recorded poses, task counts, and failure events that the analyzer reads from the seed-42 ROS 2 bag.
+
+![Animated 3D replay of the seed-42 FieldFleet survey: drone 1 fails at 10 seconds, drone 0 takes over three tasks, and both survivors land at 33 seconds with nine of nine cells surveyed.](https://raw.githubusercontent.com/SungHyunC/fieldfleet-scenarios/a0c29b0e31e735e0719d9279e11bb2d7b78dfc53/docs/media/fieldfleet-seed42-replay.webp)
+
+**[Watch the full 1080p replay (MP4)](https://raw.githubusercontent.com/SungHyunC/fieldfleet-scenarios/a0c29b0e31e735e0719d9279e11bb2d7b78dfc53/docs/media/fieldfleet-seed42-replay.mp4)**
+
 ![Synthetic survey trajectories in local east and north metres, with three vehicle paths, a crash marker, and a hatched no-fly rectangle](docs/trajectories.png)
 
 The analyzer runs offline and reads the bag directory directly. Use the [integrated FieldFleet scenarios](https://github.com/SungHyunC/fieldfleet-scenarios) to generate bags from the simulation, or use the deterministic fixture below to exercise the reporting pipeline on its own.
