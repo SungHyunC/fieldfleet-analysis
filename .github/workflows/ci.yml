@@ -1,0 +1,42 @@
+name: Analysis CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-demo:
+    name: Build, test, and run demo (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Test the installed wheel
+        run: |
+          wheels=(dist/*.whl)
+          python -m pip install "${wheels[0]}[test]"
+          python -m pytest -q
+      - name: Generate and analyze a demo rosbag2
+        run: |
+          python -m fieldfleet_analysis.demo demo-output/demo-bag
+          python -m fieldfleet_analysis demo-output/demo-bag --output demo-output/results
+          for file in trajectories.png summary.csv events.csv report.md; do
+            test -s "demo-output/results/$file"
+          done

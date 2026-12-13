@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fieldfleet-analysis"
+version = "0.1.0"
+description = "Offline trajectory and event analysis for FieldFleet ROS 2 bags"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["rosbags>=0.11,<0.12", "matplotlib>=3.8,<4"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+fieldfleet-analysis = "fieldfleet_analysis.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/SungHyunC/fieldfleet-analysis"
+Scenarios = "https://github.com/SungHyunC/fieldfleet-scenarios"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
